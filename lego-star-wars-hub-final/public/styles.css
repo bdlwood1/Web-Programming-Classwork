@@ -1,0 +1,745 @@
+
+/* LEGO Star Wars Hub - Login and Registration Styling */
+
+/* Main website colors and font */
+body {
+    background-color: #111111;
+    color: #F3E8DD;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Main website heading */
+h1 {
+    color: #FFD700;
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+/* Section headings */
+h2 {
+    color: #F3E8DD;
+    font-size: 26px;
+}
+
+/* Description text */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Login and registration form */
+form {
+    background-color: #222222;
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 400px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+/* Form field labels */
+label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+/* Username, email, and password fields */
+input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #D9D9D9;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+/* Login and register buttons */
+button {
+    background-color: #FFD700;
+    color: #111111;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #E6C200;
+}
+
+/* Links between login and registration */
+a {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #FFFFFF;
+}
+
+/* Profile menu in the top-right corner */
+.profile-menu {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
+}
+
+/* Username beside the profile picture */
+.profile-username {
+    color: #F3E8DD;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Clickable profile picture */
+.profile-dropdown {
+    position: relative;
+}
+
+.profile-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.profile-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Circular profile picture placeholder */
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #333333;
+    border: 2px solid #FFD700;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+/* Dropdown menu */
+.profile-dropdown-content {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    min-width: 160px;
+    background-color: #222222;
+    border: 1px solid #FFD700;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Dropdown links */
+.profile-dropdown-content a {
+    display: block;
+    padding: 12px;
+    color: #F3E8DD;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.profile-dropdown-content a:hover {
+    background-color: #444444;
+    color: #FFD700;
+}
+
+/* Profile card */
+.profile-card {
+    background-color: #222222;
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    max-width: 400px;
+    padding: 30px;
+    margin: 25px auto;
+}
+
+/* Larger profile picture on profile page */
+.large-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #333333;
+    border: 3px solid #FFD700;
+    border-radius: 50%;
+    font-size: 48px;
+}
+
+/* Adjusts profile menu for smaller screens */
+@media (max-width: 600px) {
+    .profile-menu {
+        top: 10px;
+        right: 12px;
+    }
+
+    .profile-username {
+        font-size: 12px;
+    }
+
+    main {
+        padding-top: 55px;
+    }
+}
+/* Custom profile picture in the account dropdown */
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Large profile picture on the profile page */
+.large-avatar-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Keeps profile pictures inside circular containers */
+.profile-avatar,
+.large-avatar {
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+/* Profile picture upload field */
+.profile-card input[type="file"] {
+    max-width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+/* Profile picture management buttons */
+.profile-card form {
+    margin: 15px auto;
+}
+
+.profile-card form button {
+    cursor: pointer;
+    margin: 5px;
+}
+/* Responsive horizontal minifigure grid */
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+    gap: 25px;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 20px;
+    align-items: stretch;
+}
+
+/* Keeps individual minifigure cards evenly sized */
+.figure-grid > * {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Adjusts the grid for smaller screens */
+@media (max-width: 600px) {
+    .figure-grid {
+        gap: 15px;
+        padding: 10px;
+    }
+}
+/* =========================================
+   MINIFIGURE DICTIONARY REDESIGN
+   ========================================= */
+
+/* Displays minifigures side by side */
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Individual minifigure card */
+.figure-card {
+    background: #222222;
+    border: 1px solid #383838;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    min-width: 0;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+/* Card hover effect */
+.figure-card:hover {
+    transform: translateY(-4px);
+    border-color: #FFD700;
+}
+
+/* Minifigure image container */
+.figure-card > img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #303030;
+    border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+    margin: 0 0 12px;
+}
+
+/* Minifigure name */
+.figure-card h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+    margin: 8px 0 12px;
+}
+
+/* Minifigure information */
+.figure-card p {
+    color: #BBBBBB;
+    font-size: 14px;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* Purchase links */
+.figure-card .figure-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.figure-card .figure-links a {
+    color: #FFD700;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Removes unnecessary borders around collection forms */
+.figure-card .collection-form {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: auto 0 0;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+}
+
+/* Add to Collection button */
+.figure-card .collection-form button {
+    width: 100%;
+    background: #FFD700;
+    color: #111111;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.figure-card .collection-form button:hover {
+    background: #E6C200;
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 600px) {
+    .figure-grid {
+        grid-template-columns: 1fr;
+        padding: 0 10px;
+    }
+}
+/* ========================================
+   MY COLLECTION PAGE
+   ======================================== */
+
+/* Collection statistics layout */
+.collection-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+/* Individual statistics boxes */
+.stat-card {
+    background: #222222;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+}
+
+.stat-card p {
+    color: #CCCCCC;
+    margin: 0 0 10px;
+}
+
+.stat-card h3 {
+    color: #FFD700;
+    font-size: 32px;
+    margin: 0;
+}
+
+/* Collection card layout */
+.collection-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+/* Individual collection cards */
+.collection-card {
+    background: #222222;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: left;
+    transition: border-color 0.2s ease;
+}
+
+.collection-card:hover {
+    border-color: #FFD700;
+}
+
+/* Minifigure images */
+.collection-card > img {
+    width: 140px;
+    height: 160px;
+    object-fit: contain;
+    background: #303030;
+    border-radius: 10px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* Minifigure information */
+.collection-card h3 {
+    color: #FFFFFF;
+    font-size: 20px;
+    margin: 15px 0 10px;
+}
+
+.collection-card p {
+    color: #CCCCCC;
+}
+
+/* Removes unnecessary form borders */
+.collection-card form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 15px 0;
+    width: 100%;
+    max-width: none;
+}
+
+/* Form labels */
+.collection-card label {
+    display: block;
+    color: #CCCCCC;
+    margin: 12px 0 8px;
+}
+
+/* Quantity, condition and notes fields */
+.collection-card input[type="number"],
+.collection-card select,
+.collection-card textarea {
+    background: #303030;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    padding: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.collection-card input[type="number"] {
+    max-width: 120px;
+}
+
+.collection-card textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Save changes button */
+.collection-card form button {
+    background: #FFD700;
+    color: #111111;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+/* Remove from collection button */
+.collection-card .remove-form button {
+    background: transparent;
+    color: #FF7777;
+    border: 1px solid #FF7777;
+}
+
+.collection-card .remove-form button:hover {
+    background: #FF7777;
+    color: #111111;
+}
+
+/* Mobile-friendly collection layout */
+@media (max-width: 600px) {
+    .collection-stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .collection-card {
+        padding: 16px;
+    }
+}
+/* Collection quantity adjustment controls */
+.collection-card .quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 18px;
+}
+
+/* Plus and minus buttons */
+.collection-card .quantity-control button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    background: #303030;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Quantity button hover effect */
+.collection-card .quantity-control button:hover {
+    background: #FFD700;
+    color: #111111;
+}
+
+/* Quantity number display */
+.collection-card .quantity-control input {
+    width: 65px;
+    height: 38px;
+    box-sizing: border-box;
+    text-align: center;
+    margin: 0;
+    padding: 5px;
+    background: #222222;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    appearance: textfield;
+}
+
+/* Hide default number input arrows */
+.quantity-control input::-webkit-inner-spin-button,
+.quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* Redesigned website header */
+.site-header {
+    max-width: 1400px;
+    margin: 0 auto 35px;
+    padding: 0 20px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #333333;
+}
+
+/* Website branding */
+.site-logo {
+    color: #FFD700;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+/* Navigation links */
+.header-navigation {
+    padding: 18px 0;
+}
+
+.header-navigation nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.header-navigation a {
+    color: #DDDDDD;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.header-navigation a:hover {
+    color: #FFD700;
+}
+
+/* Homepage character grid */
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+/* Individual homepage character cards */
+.character-card {
+    background: #222222;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+    transition: border-color 0.2s;
+}
+
+.character-card:hover {
+    border-color: #FFD700;
+}
+
+.character-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #303030;
+    border-radius: 8px;
+    box-sizing: border-box;
+    padding: 15px;
+}
+
+.character-card h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+}
+
+.character-card a {
+    text-decoration: none;
+}
+
+/* Website footer */
+footer {
+    border-top: 1px solid #333333;
+    margin-top: 50px;
+    padding: 25px;
+    color: #AAAAAA;
+    font-size: 14px;
+}
+
+/* Mobile header adjustments */
+@media (max-width: 600px) {
+    .site-logo {
+        font-size: 16px;
+    }
+
+    .header-navigation nav {
+        gap: 15px;
+    }
+
+    .character-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Final navigation and typography improvements */
+
+.header-navigation nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header-navigation nav a {
+    background: #242424;
+    border: 1px solid #3D3D3D;
+    border-radius: 30px;
+    padding: 10px 22px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.header-navigation nav a:hover {
+    background: #FFD700;
+    color: #111111;
+    border-color: #FFD700;
+}
+
+/* Main website logo */
+.site-logo {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Page titles */
+h1, h2 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Card titles */
+h3 {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+/* General website text */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
